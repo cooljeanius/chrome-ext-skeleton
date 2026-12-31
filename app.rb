@@ -1,7 +1,7 @@
 require 'sinatra'
 require 'sprockets'
 require 'coffee_script'
-require 'sass'
+require 'sassc'
 require 'eco'
 
 module AssetHelpers

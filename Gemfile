@@ -1,7 +1,8 @@
-source :rubygems
+source 'https://rubygems.org'
 
-gem "sinatra", :require => "sinatra/base"
-gem 'shotgun'
+gem "sinatra", '>= 4.2', :require => "sinatra/base"
+gem 'rackup'
+gem 'webrick'
 gem 'coffee-script'
 gem 'execjs'
 
@@ -10,22 +11,14 @@ gem "sassc"
 gem "sprockets"
 gem "eco"
 
-gem 'rack'
+gem 'rack', '>= 3.2'
 gem 'rake'
 
 group :development, :test do
-  gem 'jasmine-headless-webkit'
-
   gem 'cucumber'
   gem 'rspec'
   gem 'capybara'
   gem "capybara-webkit"
   gem 'childprocess'
-
-  gem 'guard'
-  gem 'guard-jasmine-headless-webkit'
-  gem 'guard-sprockets2'
-  gem 'growl'
-  gem 'rb-fsevent'
 end
 
