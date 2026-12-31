@@ -1,0 +1,27 @@
+name: Chrome extension
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BUNDLE_WITHOUT: development:test
+      CHROME_NO_SANDBOX: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and verify extension layout
+        run: ruby test/extension_build_test.rb
+      - name: Load extension in Chrome
+        run: node --test test/chrome_extension_test.cjs

@@ -18,3 +18,7 @@ JavaScript and styles are compiled from `assets/`. The service worker has no DOM
 and does not load the popup's JavaScript bundle.
 
 The optional development server can be run with `bundle exec rackup -p 9394`.
+
+To check the build locally, run `ruby test/extension_build_test.rb`, then
+`node --test test/chrome_extension_test.cjs` with Node.js 24 and Google Chrome
+installed. Set `CHROME_BIN` if Chrome is not named `google-chrome` on your PATH.
