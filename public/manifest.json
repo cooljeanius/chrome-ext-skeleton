@@ -1,9 +1,12 @@
 {
+  "manifest_version": 3,
   "name" : "Chrome Extension Skeleton",
   "version" : "0.0.1",
   "description" : "Whatever you want it to be",
-  "background_page" : "views/background.html",
-  "browser_action": {
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
     "default_icon": "icon/icon-19.png",
     "default_title": "Chrome Extension Skeleton",
     "default_popup": "views/popover.html"
