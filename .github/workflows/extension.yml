@@ -18,7 +18,7 @@ jobs:
         with:
           ruby-version: '4.0'
           bundler-cache: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
       - name: Build and verify extension layout
